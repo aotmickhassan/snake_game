@@ -1,0 +1,101 @@
+from turtle import Turtle,Screen
+import time
+
+screen=Screen()
+screen.setup(width=600,height=600)
+screen.bgcolor("black")
+screen.title("My Snake Game")
+screen.tracer(0)
+starting_position=[(0,0),(-20,0),(-40,0)]
+segments=[]
+
+for position in starting_position:
+    new_segment=Turtle("square")
+    new_segment.color("white")
+    new_segment.pu()
+    new_segment.goto(position)
+    segments.append(new_segment)
+
+game_is_on=True
+while game_is_on:
+    screen.update()
+    time.sleep(0.1)
+
+    for seg_num in range(len(segments)-1,0,-1):
+        new_x=segments[seg_num-1].xcor()
+        new_y=segments[seg_num-1].ycor()
+        segments[seg_num].goto(new_x,new_y)
+    segments[0].forward(20)
+screen.exitonclick()
+===========================================================================================
+----------------------------------------------------------------------
+my_list[start:stop:step]
+
+nums = [10, 20, 30, 40, 50, 60, 70]
+print(nums[1:4])     # from index 1 up to (not including) 4
+print(nums[:3])      # from start up to index 3 (exclusive)
+print(nums[3:])      # from index 3 to the end
+print(nums[::2])     # every 2nd element
+print(nums[1:6:2])   # from index 1 to 5, step 2
+print(nums[-3:])     # last 3 elements
+print(nums[:-2])     # everything except last 2
+print(nums[::-1])    # reversed list
+
+[20, 30, 40]
+[10, 20, 30]
+[40, 50, 60, 70]
+[10, 30, 50, 70]
+[20, 40, 60]
+[50, 60, 70]
+[10, 20, 30, 40, 50]
+[70, 60, 50, 40, 30, 20, 10]
+t = (10, 20, 30, 40, 50, 60, 70)
+
+----------------------------------------------------------------------
+my_tuple[start:stop:step]
+t = (10, 20, 30, 40, 50, 60, 70)
+print(t[1:4])     # index 1 to 3
+print(t[:3])      # start to index 2
+print(t[3:])      # index 3 to end
+print(t[::2])     # every 2nd item
+print(t[1:6:2])   # index 1..5, step 2
+print(t[-3:])     # last 3 items
+print(t[:-2])     # all except last 2
+print(t[::-1])    # reversed tuple
+
+(20, 30, 40)
+(10, 20, 30)
+(40, 50, 60, 70)
+(10, 30, 50, 70)
+(20, 40, 60)
+(50, 60, 70)
+(10, 20, 30, 40, 50)
+(70, 60, 50, 40, 30, 20, 10)
+===========================================================================================
+===========================================================================================
+===========================================================================================
+----------------------------------------------------------------------
+----------------------------------------------------------------------
+----------------------------------------------------------------------
+
+segment_1=Turtle("square")
+segment_1.color("white")
+
+segment_2=Turtle("square")
+segment_2.color("white")
+segment_2.goto(-20,0)
+
+segment_3=Turtle("square")
+segment_3.color("white")
+segment_3.goto(-40,0)
+
+
+while game_is_on:
+    screen.update()
+    time.sleep(.1)
+    for segment in segments:
+        segment.forward(20)
+
+
+----------------------------------------------------------------------
+===========================================================================================
